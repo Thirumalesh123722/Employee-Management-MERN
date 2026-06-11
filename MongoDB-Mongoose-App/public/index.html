@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Employee Manager</h1>
+      <p>Manage employees, update records, and view department totals.</p>
+    </div>
+    <button id="refresh-button" class="btn btn-secondary">Refresh Data</button>
+  </header>
+
+  <main class="app-layout">
+    <section class="panel panel-form">
+      <h2>Create / Update Employee</h2>
+      <form id="employee-form">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" required placeholder="John Doe" />
+
+        <label for="department">Department</label>
+        <select id="department" name="department" required>
+          <option value="">Select Department</option>
+          <option value="Engineering">Engineering</option>
+          <option value="Sales">Sales</option>
+          <option value="Marketing">Marketing</option>
+          <option value="HR">HR</option>
+          <option value="Operations">Operations</option>
+          <option value="Finance">Finance</option>
+        </select>
+
+        <label for="salary">Salary</label>
+        <input id="salary" name="salary" type="number" min="0" required placeholder="50000" />
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submit-button">Save Employee</button>
+          <button type="button" class="btn btn-secondary" id="reset-button">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel panel-summary">
+      <div class="summary-card">
+        <h3>Total Employees</h3>
+        <p id="total-count">0</p>
+      </div>
+      <div class="summary-card">
+        <h3>Department Counts</h3>
+        <ul id="department-counts"></ul>
+      </div>
+    </section>
+  </main>
+
+  <section class="panel panel-table">
+    <h2>Employee List</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Employee ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Salary</th>
+            <th>Created At</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="employees-body">
+          <tr><td colspan="6" class="empty-state">Loading employees...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="footer-note">
+    Built for the employee management.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
